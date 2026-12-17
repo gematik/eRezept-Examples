@@ -1,0 +1,108 @@
+{
+  "resourceType": "Bundle",
+  "id": "0417de73-fc29-45c5-9c5a-82c67e534e8c",
+  "type": "searchset",
+  "timestamp": "2026-12-17T09:13:59.031+00:00",
+  "total": 0,
+  "entry": [ {
+    "fullUrl": "https://erp-test.zentral.erp.splitdns.ti-dienste.de/MedicationDispense/160.000.007.610.428.51",
+    "resource": {
+      "resourceType": "MedicationDispense",
+      "id": "160.000.007.610.428.51",
+      "meta": {
+        "profile": [ "https://gematik.de/fhir/erp/StructureDefinition/GEM_ERP_PR_MedicationDispense|1.6" ]
+      },
+      "identifier": [ {
+        "system": "https://gematik.de/fhir/erp/NamingSystem/GEM_ERP_NS_PrescriptionId",
+        "value": "160.000.007.610.428.51"
+      } ],
+      "status": "completed",
+      "medicationReference": {
+        "reference": "urn:uuid:725d42df-806b-41c9-a518-3702eac5aae4"
+      },
+      "subject": {
+        "identifier": {
+          "type": {
+            "coding": [ {
+              "system": "http://fhir.de/CodeSystem/identifier-type-de-basis",
+              "code": "KVZ10"
+            } ]
+          },
+          "system": "http://fhir.de/sid/gkv/kvid-10",
+          "value": "X110614233"
+        }
+      },
+      "performer": [ {
+        "actor": {
+          "identifier": {
+            "system": "https://gematik.de/fhir/sid/telematik-id",
+            "value": "3-SMC-B-Testkarte--883110000163973"
+          }
+        }
+      } ],
+      "whenPrepared": "2026-12-17",
+      "whenHandedOver": "2026-12-17",
+      "substitution": {
+        "wasSubstituted": false
+      }
+    },
+    "search": {
+      "mode": "match"
+    }
+  }, {
+    "fullUrl": "urn:uuid:725d42df-806b-41c9-a518-3702eac5aae4",
+    "resource": {
+      "resourceType": "Medication",
+      "id": "725d42df-806b-41c9-a518-3702eac5aae4",
+      "meta": {
+        "profile": [ "https://gematik.de/fhir/erp/StructureDefinition/GEM_ERP_PR_Medication|1.6" ]
+      },
+      "extension": [ {
+        "url": "https://gematik.de/fhir/epa-medication/StructureDefinition/drug-category-extension",
+        "valueCoding": {
+          "system": "https://gematik.de/fhir/epa-medication/CodeSystem/epa-drug-category-cs",
+          "code": "00"
+        }
+      }, {
+        "url": "https://gematik.de/fhir/epa-medication/StructureDefinition/medication-id-vaccine-extension",
+        "valueBoolean": false
+      }, {
+        "url": "http://fhir.de/StructureDefinition/normgroesse",
+        "valueCode": "NB"
+      } ],
+      "code": {
+        "coding": [ {
+          "system": "http://fhir.de/CodeSystem/ifa/pzn",
+          "code": "12345678"
+        } ],
+        "text": "Schmerzmittel"
+      },
+      "form": {
+        "coding": [ {
+          "system": "https://fhir.kbv.de/CodeSystem/KBV_CS_SFHIR_KBV_DARREICHUNGSFORM",
+          "code": "TAB"
+        } ]
+      },
+      "amount": {
+        "numerator": {
+          "extension": [ {
+            "url": "https://gematik.de/fhir/epa-medication/StructureDefinition/medication-total-quantity-formulation-extension",
+            "valueString": "1"
+          } ],
+          "value": 1,
+          "unit": "Stk"
+        },
+        "denominator": {
+          "value": 1
+        }
+      },
+      "batch": {
+        "lotNumber": "4294919779",
+        "expirationDate": "2026-12-26T09:46:26+01:00"
+      }
+    },
+    "search": {
+      "mode": "include"
+    }
+  } ]
+}

@@ -1,5 +1,5 @@
 {
-  "id" : "50d7c2fe-8515-4aba-aba1-619a1a9e6cce",
+  "id" : "e0e7a168-1a69-40c9-815f-5cf81e8a7b23",
   "mainActor" : "Arzt",
   "name" : "Einstellen eines Apothekenpflichtigen T-Rezeptes mit einer PZN-Verordnung",
   "tags" : [ "@PRODUKT:eRp_FD", "@TCID:ERP_EE_REZEPTVARIANTEN_04", "@TESTFALL:positiv", "@AFO-ID:A_27827", "@Hauptdarsteller:Arzt" ],
@@ -20,15 +20,44 @@
       "file" : "Arzt/einstellen_eines_apothekenpflichtigen_t_rezeptes_mit_einer_pzn_verordnung/000_Request_Parameters.xml",
       "operation" : "POST /Task/$create"
     }, {
-      "file" : "Arzt/einstellen_eines_apothekenpflichtigen_t_rezeptes_mit_einer_pzn_verordnung/001_Response_OperationOutcome.xml",
-      "operation" : "Response 400: OperationOutcome 20260807_093330"
+      "file" : "Arzt/einstellen_eines_apothekenpflichtigen_t_rezeptes_mit_einer_pzn_verordnung/001_Response_Task.xml",
+      "operation" : "Response 201: Task Task/166.000.000.011.329.90"
+    }, {
+      "file" : "Arzt/einstellen_eines_apothekenpflichtigen_t_rezeptes_mit_einer_pzn_verordnung/002_document_to_sign.xml",
+      "operation" : "Document to sign with HBA 80276883110000170943 on Soft-Konnektor"
+    }, {
+      "file" : "Arzt/einstellen_eines_apothekenpflichtigen_t_rezeptes_mit_einer_pzn_verordnung/003_signed_document.b64",
+      "operation" : "Signed Document with HBA 80276883110000170943 on Soft-Konnektor"
+    }, {
+      "file" : "Arzt/einstellen_eines_apothekenpflichtigen_t_rezeptes_mit_einer_pzn_verordnung/004_Request_Parameters.xml",
+      "operation" : "POST /Task/166.000.000.011.329.90/$activate"
+    }, {
+      "file" : "Arzt/einstellen_eines_apothekenpflichtigen_t_rezeptes_mit_einer_pzn_verordnung/005_Response_Task.xml",
+      "operation" : "Response 200: Task Task/166.000.000.011.329.90"
+    }, {
+      "file" : "Arzt/einstellen_eines_apothekenpflichtigen_t_rezeptes_mit_einer_pzn_verordnung/006_dmc_166.000.000.011.329.90.png",
+      "operation" : "DMC for 166.000.000.011.329.90 with AccessCode afd910424acc7e96a337c08e28ea26a965e032a828997e7220dd4164d81786dc"
     } ],
     "name" : "Wenn die Ärztin Dr. Schraßer der Versicherten Sina Hüllmann folgende apothekenpflichtiges Medikament verschreibt:\n| Name | PZN | Menge | Impfung | Verordnungskategorie | Reichdauer in Wochen | WirkstoffMenge | WirkstoffMengeEinheit | Bezugsmenge | BezugsmengeEinheit | Wirkstoffname | Darreichungsform | Workflow |\n| Pomalidomid Accord 1 mg 21 x 1 Hartkapseln | 19201712 | 2 | false | 02 | 3 | 0.15 | mg | 0.5 | L | Pomalidomid | KMR | 166 |"
   }, {
     "name" : "Und die Versicherte Sina Hüllmann ihr letztes ausgestelltes E-Rezept der Apotheke Am Flughafen via Data Matrix Code zuweist"
   }, {
+    "dumps" : [ {
+      "file" : "Arzt/einstellen_eines_apothekenpflichtigen_t_rezeptes_mit_einer_pzn_verordnung/007_Request_Basic.xml",
+      "operation" : "POST /Task/166.000.000.011.329.90/$accept"
+    }, {
+      "file" : "Arzt/einstellen_eines_apothekenpflichtigen_t_rezeptes_mit_einer_pzn_verordnung/008_Response_Bundle.xml",
+      "operation" : "Response 200: Bundle Bundle/b69adccc-e643-4cd4-881c-230f47527110"
+    } ],
     "name" : "Und die Apotheke Am Flughafen das letzte zugewiesene E-Rezept beim Fachdienst akzeptiert"
   }, {
+    "dumps" : [ {
+      "file" : "Arzt/einstellen_eines_apothekenpflichtigen_t_rezeptes_mit_einer_pzn_verordnung/009_Request_Parameters.xml",
+      "operation" : "POST /Task/166.000.000.011.329.90/$close?secret=95a27486bc1ff923dfc395dc57c09826217e5fed2e462ed500d28a668088beff"
+    }, {
+      "file" : "Arzt/einstellen_eines_apothekenpflichtigen_t_rezeptes_mit_einer_pzn_verordnung/010_Response_Bundle.xml",
+      "operation" : "Response 200: Bundle Bundle/a6412c00-0000-0000-0003-000000000000"
+    } ],
     "name" : "Dann kann die Apotheke Am Flughafen das letzte akzeptierte E-Rezept korrekt dispensieren"
   } ]
 }

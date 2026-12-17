@@ -1,0 +1,111 @@
+{
+  "resourceType": "Bundle",
+  "id": "c7a765a1-0ee9-464f-95a7-8d8484f7f9df",
+  "type": "searchset",
+  "timestamp": "2026-12-17T09:13:59.283+00:00",
+  "total": 2,
+  "link": [ {
+    "relation": "last",
+    "url": "https://erp-test.zentral.erp.splitdns.ti-dienste.de/Communication?_sort=-sent&_count=50&__offset=0"
+  }, {
+    "relation": "first",
+    "url": "https://erp-test.zentral.erp.splitdns.ti-dienste.de/Communication?_sort=-sent&_count=50&__offset=0"
+  }, {
+    "relation": "self",
+    "url": "https://erp-test.zentral.erp.splitdns.ti-dienste.de/Communication?_sort=-sent"
+  } ],
+  "entry": [ {
+    "fullUrl": "https://erp-test.zentral.erp.splitdns.ti-dienste.de/Communication/01ec0cae-a8db-ca30-8146-9f619811feb4",
+    "resource": {
+      "resourceType": "Communication",
+      "id": "01ec0cae-a8db-ca30-8146-9f619811feb4",
+      "meta": {
+        "profile": [ "https://gematik.de/fhir/erp/StructureDefinition/GEM_ERP_PR_Communication_Reply|1.6" ]
+      },
+      "basedOn": [ {
+        "reference": "Task/160.000.007.610.428.51"
+      } ],
+      "status": "unknown",
+      "sent": "2026-12-17T09:13:58.462+00:00",
+      "received": "2026-12-17T09:13:59.264+00:00",
+      "recipient": [ {
+        "identifier": {
+          "system": "http://fhir.de/sid/gkv/kvid-10",
+          "value": "X110614233"
+        }
+      } ],
+      "sender": {
+        "identifier": {
+          "system": "https://gematik.de/fhir/sid/telematik-id",
+          "value": "3-SMC-B-Testkarte--883110000163973"
+        }
+      },
+      "payload": [ {
+        "extension": [ {
+          "url": "https://gematik.de/fhir/erp/StructureDefinition/GEM_ERP_EX_AvailabilityState",
+          "valueCoding": {
+            "system": "https://gematik.de/fhir/erp/CodeSystem/GEM_ERP_CS_AvailabilityStatus",
+            "code": "30"
+          }
+        }, {
+          "url": "https://gematik.de/fhir/erp/StructureDefinition/GEM_ERP_EX_SupplyOptionsType",
+          "extension": [ {
+            "url": "shipment",
+            "valueBoolean": true
+          }, {
+            "url": "onPremise",
+            "valueBoolean": false
+          }, {
+            "url": "delivery",
+            "valueBoolean": false
+          } ]
+        } ],
+        "contentString": "{\"version\":1,\"supplyOptionsType\":\"shipment\",\"info_text\":\"Winter is coming.\"}"
+      } ]
+    },
+    "search": {
+      "mode": "match"
+    }
+  }, {
+    "fullUrl": "https://erp-test.zentral.erp.splitdns.ti-dienste.de/Communication/01ec0cae-a880-d8f0-b6f2-78338307f3b5",
+    "resource": {
+      "resourceType": "Communication",
+      "id": "01ec0cae-a880-d8f0-b6f2-78338307f3b5",
+      "meta": {
+        "profile": [ "https://gematik.de/fhir/erp/StructureDefinition/GEM_ERP_PR_Communication_DispReq|1.6" ]
+      },
+      "extension": [ {
+        "url": "https://gematik.de/fhir/erp/StructureDefinition/GEM_ERP_EX_PrescriptionType",
+        "valueCoding": {
+          "system": "https://gematik.de/fhir/erp/CodeSystem/GEM_ERP_CS_FlowType",
+          "code": "160",
+          "display": "Flowtype für Apothekenpflichtige Arzneimittel"
+        }
+      } ],
+      "basedOn": [ {
+        "reference": "/Task/160.000.007.610.428.51/$accept?ac=8ad948f6ab6caf3598010060e557cf940ff5c99146f6fd1755ef05053a56983c"
+      } ],
+      "status": "unknown",
+      "sent": "2026-12-17T09:13:52.502+00:00",
+      "received": "2026-12-17T09:13:57.000+00:00",
+      "recipient": [ {
+        "identifier": {
+          "system": "https://gematik.de/fhir/sid/telematik-id",
+          "value": "3-SMC-B-Testkarte--883110000163973"
+        }
+      } ],
+      "sender": {
+        "identifier": {
+          "system": "http://fhir.de/sid/gkv/kvid-10",
+          "value": "X110614233"
+        }
+      },
+      "payload": [ {
+        "contentString": "{\"version\":1,\"supplyOptionsType\":\"onPremise\",\"name\":\"Leon Herberger\",\"hint\":\"Jesus, George, it was a wonder I was even born.\",\"phone\":\"(00143) 4984966\"}"
+      } ]
+    },
+    "search": {
+      "mode": "match"
+    }
+  } ]
+}

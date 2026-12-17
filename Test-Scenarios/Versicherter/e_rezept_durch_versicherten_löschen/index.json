@@ -1,5 +1,5 @@
 {
-  "id" : "23fc4a2f-ea35-427f-b74a-a8b074fba44a",
+  "id" : "aef8a7da-75f0-452b-a364-b62eab4cf868",
   "mainActor" : "Versicherter",
   "name" : "E-Rezept durch Versicherten löschen",
   "tags" : [ "@PRODUKT:eRp_FD", "@Workflow:160", "@Versicherung:GKV", "@AFO-ID:A_18827", "@AFO-ID:A_18502", "@AFO-ID:A_18503", "@TCID:ERP_EE_WF160_06", "@TESTFALL:positiv", "@AFO-ID:A_18507", "@Hauptdarsteller:Versicherter" ],
@@ -23,7 +23,7 @@
       "operation" : "POST /Task/$create"
     }, {
       "file" : "Versicherter/e_rezept_durch_versicherten_löschen/001_Response_Task.xml",
-      "operation" : "Response 201: Task Task/160.000.277.274.129.06"
+      "operation" : "Response 201: Task Task/160.000.007.610.434.33"
     }, {
       "file" : "Versicherter/e_rezept_durch_versicherten_löschen/002_document_to_sign.xml",
       "operation" : "Document to sign with HBA 80276883110000170943 on Soft-Konnektor"
@@ -32,22 +32,22 @@
       "operation" : "Signed Document with HBA 80276883110000170943 on Soft-Konnektor"
     }, {
       "file" : "Versicherter/e_rezept_durch_versicherten_löschen/004_Request_Parameters.xml",
-      "operation" : "POST /Task/160.000.277.274.129.06/$activate"
+      "operation" : "POST /Task/160.000.007.610.434.33/$activate"
     }, {
       "file" : "Versicherter/e_rezept_durch_versicherten_löschen/005_Response_Task.xml",
-      "operation" : "Response 200: Task Task/160.000.277.274.129.06"
+      "operation" : "Response 200: Task Task/160.000.007.610.434.33"
     }, {
-      "file" : "Versicherter/e_rezept_durch_versicherten_löschen/006_dmc_160.000.277.274.129.06.png",
-      "operation" : "DMC for 160.000.277.274.129.06 with AccessCode 01e87b4ea848068242db58541f29250b5a4145e32cdb11180f4acca20b599aaf"
+      "file" : "Versicherter/e_rezept_durch_versicherten_löschen/006_dmc_160.000.007.610.434.33.png",
+      "operation" : "DMC for 160.000.007.610.434.33 with AccessCode 6954fc4ed6fa70baf599f6ed5b2eaf43aa3ab03649ae7e9455b01d62d498c953"
     } ],
     "name" : "Wenn die Ärztin Dr. Schraßer der Versicherten Sina Hüllmann folgendes apothekenpflichtiges Medikament verschreibt:\n| Name | PZN |\n| Schmerzmittel | 12345678 |"
   }, {
     "dumps" : [ {
       "file" : "Versicherter/e_rezept_durch_versicherten_löschen/007_Request_Basic.json",
-      "operation" : "POST /Task/160.000.277.274.129.06/$abort"
+      "operation" : "POST /Task/160.000.007.610.434.33/$abort"
     }, {
       "file" : "Versicherter/e_rezept_durch_versicherten_löschen/008_Response_Basic.json",
-      "operation" : "Response 204: Basic 20260807_093550"
+      "operation" : "Response 204: Basic 20261217_101305"
     } ],
     "name" : "Und die Versicherte Sina Hüllmann ihr letztes E-Rezept löscht"
   }, {
@@ -55,15 +55,15 @@
   }, {
     "name" : "Dann kann die Apotheke Am Flughafen das letzte zugewiesene E-Rezept nicht beim Fachdienst akzeptieren, weil es nicht mehr existiert"
   }, {
-    "dumps" : [ {
-      "file" : "Versicherter/e_rezept_durch_versicherten_löschen/009_Request_Basic.xml",
-      "operation" : "POST /Task/160.000.277.274.129.06/$accept"
-    }, {
-      "file" : "Versicherter/e_rezept_durch_versicherten_löschen/010_Response_OperationOutcome.xml",
-      "operation" : "Response 410: OperationOutcome 20260807_093551"
-    } ],
     "name" : "Am flughafen check the return code"
   }, {
+    "dumps" : [ {
+      "file" : "Versicherter/e_rezept_durch_versicherten_löschen/009_Request_Basic.xml",
+      "operation" : "POST /Task/160.000.007.610.434.33/$accept"
+    }, {
+      "file" : "Versicherter/e_rezept_durch_versicherten_löschen/010_Response_OperationOutcome.xml",
+      "operation" : "Response 410: OperationOutcome 20261217_101306"
+    } ],
     "name" : "Am flughafen performable predicate"
   } ]
 }

@@ -1,0 +1,82 @@
+{
+  "id" : "21813050-1038-45b0-b301-40cafcd53506",
+  "mainActor" : "Apotheke",
+  "name" : "E-Rezept mit eGK und gültigem Prüfungsnachweis in der Apotheke einlösen",
+  "tags" : [ "@PRODUKT:eRp_FD", "@Funktionalität:EGKinApotheke", "@Workflow:160", "@Versicherung:GKV", "@TCID:ERP_EE_WF160_EGK_APOTHEKE_01", "@TESTFALL:positiv", "@AFO-ID:A_23450", "@AFO-ID:A_23454", "@Hauptdarsteller:Apotheke" ],
+  "description" : "Ein GKV Versicherter will seine E-Rezepte mit seiner EGK in einer\n  öffentlichen Apotheke einlösen können",
+  "feature" : "eGK in der Apotheke",
+  "featureFile" : "egk_apotheke/EGK_Apotheke",
+  "requirements" : [ "A_23450", "A_23454" ],
+  "steps" : [ {
+    "name" : "Angenommen die Ärztin Dr. Schraßer hat Zugriff auf ihren HBA und auf die SMC-B der Praxis"
+  }, {
+    "name" : "Und die GKV Versicherte Aenna Gondern hat eine eGK für die Abholung in der Apotheke"
+  }, {
+    "dumps" : [ {
+      "file" : "Apotheke/e_rezept_mit_egk_und_gültigem_prüfungsnachweis_in_der_apotheke_einlösen/000_Request_Parameters.xml",
+      "operation" : "POST /Task/$create"
+    }, {
+      "file" : "Apotheke/e_rezept_mit_egk_und_gültigem_prüfungsnachweis_in_der_apotheke_einlösen/001_Response_Task.xml",
+      "operation" : "Response 201: Task Task/160.000.007.610.503.20"
+    }, {
+      "file" : "Apotheke/e_rezept_mit_egk_und_gültigem_prüfungsnachweis_in_der_apotheke_einlösen/002_document_to_sign.xml",
+      "operation" : "Document to sign with HBA 80276883110000170943 on Soft-Konnektor"
+    }, {
+      "file" : "Apotheke/e_rezept_mit_egk_und_gültigem_prüfungsnachweis_in_der_apotheke_einlösen/003_signed_document.b64",
+      "operation" : "Signed Document with HBA 80276883110000170943 on Soft-Konnektor"
+    }, {
+      "file" : "Apotheke/e_rezept_mit_egk_und_gültigem_prüfungsnachweis_in_der_apotheke_einlösen/004_Request_Parameters.xml",
+      "operation" : "POST /Task/160.000.007.610.503.20/$activate"
+    }, {
+      "file" : "Apotheke/e_rezept_mit_egk_und_gültigem_prüfungsnachweis_in_der_apotheke_einlösen/005_Response_Task.xml",
+      "operation" : "Response 200: Task Task/160.000.007.610.503.20"
+    }, {
+      "file" : "Apotheke/e_rezept_mit_egk_und_gültigem_prüfungsnachweis_in_der_apotheke_einlösen/006_dmc_160.000.007.610.503.20.png",
+      "operation" : "DMC for 160.000.007.610.503.20 with AccessCode 476c7af2ead755943400af6a5f75be89e05391dbde95c47d0d4e4596f95e74ab"
+    } ],
+    "name" : "Und die Ärztin Dr. Schraßer dem Versicherten Aenna Gondern folgendes apothekenpflichtiges Medikament verschreibt:\n| Name | PZN |\n| Schmerzmittel | 12345678 |"
+  }, {
+    "name" : "Angenommen die Apotheke Am Flughafen hat Zugriff auf ihre SMC-B"
+  }, {
+    "name" : "Wenn die Apotheke Am Flughafen die E-Rezepte mit der eGK von Aenna Gondern abruft"
+  }, {
+    "dumps" : [ {
+      "file" : "Apotheke/e_rezept_mit_egk_und_gültigem_prüfungsnachweis_in_der_apotheke_einlösen/007_Request_Basic.xml",
+      "operation" : "GET /Task?pnw=H4sIAAAAAAAA%2FyWMXW%2BCMBiF7%2FkVTW%2FJeEujg5lSY6T7ioJB1GU3Big4mBQ2GGz%2Ffg3enJw85%2BRhy9%2F6iob8uysb5WHbIhjlKmtkqS4ePsSPdy5ecoPtAqSPqvPwR9%2B3C4Cxsy55nfTlpyVzKBIYOllDq0YYJsna356PItq%2FhMGk1YwbCCEW7zkl9N6mtkMeqD2bM9BomgSnDMSt797536Gfv5lP9DnMSESKnyatzMF9FUdnTFRcpO5XparIHzeuksJMndNpI2m4on61bc1r5jHQEkNnwI1%2FemvzvegAAAA%3D&kvnr=X110699891&hcv=bjYMViQ%3D"
+    }, {
+      "file" : "Apotheke/e_rezept_mit_egk_und_gültigem_prüfungsnachweis_in_der_apotheke_einlösen/008_Response_Bundle.xml",
+      "operation" : "Response 200: Bundle Bundle/356de57f-aacc-418f-a7a1-d7d83e80b479"
+    } ],
+    "name" : "Am flughafen performable predicate"
+  }, {
+    "name" : "Am flughafen performable expectation"
+  }, {
+    "name" : "Am flughafen performable predicate"
+  }, {
+    "name" : "Am flughafen performable predicate"
+  }, {
+    "name" : "Am flughafen performable predicate"
+  }, {
+    "dumps" : [ {
+      "file" : "Apotheke/e_rezept_mit_egk_und_gültigem_prüfungsnachweis_in_der_apotheke_einlösen/009_Request_Basic.xml",
+      "operation" : "POST /Task/160.000.007.610.503.20/$accept"
+    }, {
+      "file" : "Apotheke/e_rezept_mit_egk_und_gültigem_prüfungsnachweis_in_der_apotheke_einlösen/010_Response_Bundle.xml",
+      "operation" : "Response 200: Bundle Bundle/5ca04e5a-37b9-4e25-8ce7-bf849337fa66"
+    } ],
+    "name" : "Und die Apotheke Am Flughafen das letzte abgerufene E-Rezept beim Fachdienst akzeptiert"
+  }, {
+    "dumps" : [ {
+      "file" : "Apotheke/e_rezept_mit_egk_und_gültigem_prüfungsnachweis_in_der_apotheke_einlösen/011_Request_Parameters.xml",
+      "operation" : "POST /Task/160.000.007.610.503.20/$close?secret=fa705300f0d7e1aaaf0f735e68a13b313cbd0f7f6505fdd07ec972744555eb0b"
+    }, {
+      "file" : "Apotheke/e_rezept_mit_egk_und_gültigem_prüfungsnachweis_in_der_apotheke_einlösen/012_Response_Bundle.xml",
+      "operation" : "Response 200: Bundle Bundle/a0872074-0000-0000-0003-000000000000"
+    } ],
+    "name" : "Und die Apotheke Am Flughafen das letzte akzeptierte E-Rezept korrekt an Aenna Gondern dispensiert"
+  }, {
+    "name" : "Dann hat die Apotheke Am Flughafen genau 1 Quittung vorliegen"
+  }, {
+    "name" : "Am flughafen performable predicate"
+  } ]
+}

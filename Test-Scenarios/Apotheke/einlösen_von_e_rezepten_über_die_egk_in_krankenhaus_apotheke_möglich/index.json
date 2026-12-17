@@ -1,0 +1,59 @@
+{
+  "id" : "128a51d4-800a-4ff6-807d-363bc17b6f93",
+  "mainActor" : "Apotheke",
+  "name" : "Einlösen von E-Rezepten über die eGK in Krankenhaus-Apotheke möglich",
+  "tags" : [ "@PRODUKT:eRp_FD", "@Funktionalität:EGKinApotheke", "@Workflow:160", "@Versicherung:GKV", "@TCID:ERP_EE_WF160_EGK_APOTHEKE_03", "@TESTFALL:positiv", "@Hauptdarsteller:Apotheke" ],
+  "description" : "Die GKV Versicherte Aenna Gondern kann seine E-Rezept auch in einer Krankenhaus-Apotheke\n  mit ihrer EGK einlösen, da die Krankenhaus-Apotheken nun auch mit der Egk E-Rezepte abrufen dürfen.",
+  "feature" : "eGK in der Apotheke",
+  "featureFile" : "egk_apotheke/EGK_Apotheke",
+  "steps" : [ {
+    "name" : "Angenommen die Ärztin Dr. Schraßer hat Zugriff auf ihren HBA und auf die SMC-B der Praxis"
+  }, {
+    "name" : "Und die GKV Versicherte Aenna Gondern hat eine eGK für die Abholung in der Apotheke"
+  }, {
+    "dumps" : [ {
+      "file" : "Apotheke/einlösen_von_e_rezepten_über_die_egk_in_krankenhaus_apotheke_möglich/000_Request_Parameters.xml",
+      "operation" : "POST /Task/$create"
+    }, {
+      "file" : "Apotheke/einlösen_von_e_rezepten_über_die_egk_in_krankenhaus_apotheke_möglich/001_Response_Task.xml",
+      "operation" : "Response 201: Task Task/160.000.007.610.505.14"
+    }, {
+      "file" : "Apotheke/einlösen_von_e_rezepten_über_die_egk_in_krankenhaus_apotheke_möglich/002_document_to_sign.xml",
+      "operation" : "Document to sign with HBA 80276883110000170943 on Soft-Konnektor"
+    }, {
+      "file" : "Apotheke/einlösen_von_e_rezepten_über_die_egk_in_krankenhaus_apotheke_möglich/003_signed_document.b64",
+      "operation" : "Signed Document with HBA 80276883110000170943 on Soft-Konnektor"
+    }, {
+      "file" : "Apotheke/einlösen_von_e_rezepten_über_die_egk_in_krankenhaus_apotheke_möglich/004_Request_Parameters.xml",
+      "operation" : "POST /Task/160.000.007.610.505.14/$activate"
+    }, {
+      "file" : "Apotheke/einlösen_von_e_rezepten_über_die_egk_in_krankenhaus_apotheke_möglich/005_Response_Task.xml",
+      "operation" : "Response 200: Task Task/160.000.007.610.505.14"
+    }, {
+      "file" : "Apotheke/einlösen_von_e_rezepten_über_die_egk_in_krankenhaus_apotheke_möglich/006_dmc_160.000.007.610.505.14.png",
+      "operation" : "DMC for 160.000.007.610.505.14 with AccessCode 8b2d43e146247dc477a348fafed224d6ce2808677c378e6873c04aafb097972f"
+    } ],
+    "name" : "Und die Ärztin Dr. Schraßer dem Versicherten Aenna Gondern folgendes apothekenpflichtiges Medikament verschreibt:\n| Name | PZN |\n| Schmerzmittel | 12345678 |"
+  }, {
+    "name" : "Angenommen die Apotheke Am Waldesrand hat Zugriff auf ihre SMC-B"
+  }, {
+    "name" : "Dann kann die Krankenhaus-Apotheke Am Waldesrand die E-Rezepte mit der eGK von Aenna Gondern abrufen"
+  }, {
+    "dumps" : [ {
+      "file" : "Apotheke/einlösen_von_e_rezepten_über_die_egk_in_krankenhaus_apotheke_möglich/007_Request_Basic.xml",
+      "operation" : "GET /Task?pnw=H4sIAAAAAAAA%2FyWMW0%2BDMBiG7%2FkVTe%2FlgxphLqWLQjUe1tUNcOHGTCkbUwquBJy%2F3gZv3rynPHTx03yhQZ1M3eoI%2B66HkdIfbVnrfYSz9O5ihhfMoVIge9Qmwoe%2B7%2BYAo3H3qtn19adbKqh2MJiygU6PMEyQOFm%2B5Xy9eViJCWs75iCEaLphxCOBT%2FzQuyb%2BFaFgq2nizAb%2B72XBzvn6JThw8cjFve6r79%2F3XMbyNQ7PRl6m2w6ypE1OclVL9dQ9V1kc3I5NsTwWR2%2B2DW8iChbiWBXM%2BQMXjOv86AAAAA%3D%3D&kvnr=X110699891&hcv=bjYMViQ%3D"
+    }, {
+      "file" : "Apotheke/einlösen_von_e_rezepten_über_die_egk_in_krankenhaus_apotheke_möglich/008_Response_Bundle.xml",
+      "operation" : "Response 200: Bundle Bundle/31de37e2-f6c3-4962-893e-8108dc3d6770"
+    } ],
+    "name" : "Am waldesrand performable predicate"
+  }, {
+    "name" : "Am waldesrand performable expectation"
+  }, {
+    "name" : "Am waldesrand performable predicate"
+  }, {
+    "name" : "Am waldesrand performable predicate"
+  }, {
+    "name" : "Am waldesrand performable predicate"
+  } ]
+}

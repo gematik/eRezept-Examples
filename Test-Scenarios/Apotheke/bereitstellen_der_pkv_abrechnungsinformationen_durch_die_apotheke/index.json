@@ -1,5 +1,5 @@
 {
-  "id" : "bf4217d7-872c-42c7-92fe-1fe57b8dd838",
+  "id" : "55213a66-ac6b-42b6-88ea-140763abf7d0",
   "mainActor" : "Apotheke",
   "name" : "Bereitstellen der PKV-Abrechnungsinformationen durch die Apotheke",
   "tags" : [ "@PRODUKT:eRp_FD", "@Funktionalität:Abrechnungsinformationen", "@Workflow:200", "@Versicherung:PKV", "@AFO-ID:A_18822", "@AFO-ID:A_18827", "@TCID:ERP_EE_WF200_ABRECHNUNGSINFO_01", "@TESTFALL:positiv", "@AFO-ID:A_22118", "@AF-ID:AF_10082", "@AF-ID:AF_10087", "@Hauptdarsteller:Apotheke" ],
@@ -18,87 +18,93 @@
       "operation" : "GET /Consent?category=CHARGCONS"
     }, {
       "file" : "Apotheke/bereitstellen_der_pkv_abrechnungsinformationen_durch_die_apotheke/001_Response_Bundle.json",
-      "operation" : "Response 200: Bundle Bundle/4e871a97-7827-4161-8785-cc0892fbe879"
+      "operation" : "Response 200: Bundle Bundle/496a9ed4-b2a0-4a84-b190-00f769e059f5"
+    }, {
+      "file" : "Apotheke/bereitstellen_der_pkv_abrechnungsinformationen_durch_die_apotheke/002_Request_Consent.json",
+      "operation" : "POST /Consent"
+    }, {
+      "file" : "Apotheke/bereitstellen_der_pkv_abrechnungsinformationen_durch_die_apotheke/003_Response_Consent.json",
+      "operation" : "Response 201: Consent Consent/CHARGCONS-X110645443"
     } ],
     "name" : "Und der Versicherte Günther Angermänn hat seine Einwilligung zum Speichern der PKV-Abrechnungsinformationen erteilt"
   }, {
     "dumps" : [ {
-      "file" : "Apotheke/bereitstellen_der_pkv_abrechnungsinformationen_durch_die_apotheke/002_Request_Parameters.xml",
+      "file" : "Apotheke/bereitstellen_der_pkv_abrechnungsinformationen_durch_die_apotheke/004_Request_Parameters.xml",
       "operation" : "POST /Task/$create"
     }, {
-      "file" : "Apotheke/bereitstellen_der_pkv_abrechnungsinformationen_durch_die_apotheke/003_Response_Task.xml",
-      "operation" : "Response 201: Task Task/200.000.005.213.893.30"
+      "file" : "Apotheke/bereitstellen_der_pkv_abrechnungsinformationen_durch_die_apotheke/005_Response_Task.xml",
+      "operation" : "Response 201: Task Task/200.000.000.474.483.97"
     }, {
-      "file" : "Apotheke/bereitstellen_der_pkv_abrechnungsinformationen_durch_die_apotheke/004_document_to_sign.xml",
+      "file" : "Apotheke/bereitstellen_der_pkv_abrechnungsinformationen_durch_die_apotheke/006_document_to_sign.xml",
       "operation" : "Document to sign with HBA 80276883110000170943 on Soft-Konnektor"
     }, {
-      "file" : "Apotheke/bereitstellen_der_pkv_abrechnungsinformationen_durch_die_apotheke/005_signed_document.b64",
+      "file" : "Apotheke/bereitstellen_der_pkv_abrechnungsinformationen_durch_die_apotheke/007_signed_document.b64",
       "operation" : "Signed Document with HBA 80276883110000170943 on Soft-Konnektor"
     }, {
-      "file" : "Apotheke/bereitstellen_der_pkv_abrechnungsinformationen_durch_die_apotheke/006_Request_Parameters.xml",
-      "operation" : "POST /Task/200.000.005.213.893.30/$activate"
+      "file" : "Apotheke/bereitstellen_der_pkv_abrechnungsinformationen_durch_die_apotheke/008_Request_Parameters.xml",
+      "operation" : "POST /Task/200.000.000.474.483.97/$activate"
     }, {
-      "file" : "Apotheke/bereitstellen_der_pkv_abrechnungsinformationen_durch_die_apotheke/007_Response_Task.xml",
-      "operation" : "Response 200: Task Task/200.000.005.213.893.30"
+      "file" : "Apotheke/bereitstellen_der_pkv_abrechnungsinformationen_durch_die_apotheke/009_Response_Task.xml",
+      "operation" : "Response 200: Task Task/200.000.000.474.483.97"
     }, {
-      "file" : "Apotheke/bereitstellen_der_pkv_abrechnungsinformationen_durch_die_apotheke/008_dmc_200.000.005.213.893.30.png",
-      "operation" : "DMC for 200.000.005.213.893.30 with AccessCode 4568ef7ee117bcb0c7697e13b057e7d69ab88eeab0b44092e37b8c1461365e88"
+      "file" : "Apotheke/bereitstellen_der_pkv_abrechnungsinformationen_durch_die_apotheke/010_dmc_200.000.000.474.483.97.png",
+      "operation" : "DMC for 200.000.000.474.483.97 with AccessCode c5bb9e6404093fa0073d0dbc6329a7b41fed6aebc839fdda3b5de10962755811"
     } ],
     "name" : "Und die Ärztin Dr. Schraßer dem Versicherten Günther Angermänn folgendes apothekenpflichtiges Medikament verschreibt:\n| Name | Workflow |\n| Schmerzmittel | 200 |"
   }, {
     "name" : "Und der Versicherte Günther Angermänn sein letztes ausgestelltes E-Rezept der Apotheke Am Flughafen via Data Matrix Code zuweist"
   }, {
     "dumps" : [ {
-      "file" : "Apotheke/bereitstellen_der_pkv_abrechnungsinformationen_durch_die_apotheke/009_Request_Basic.xml",
-      "operation" : "POST /Task/200.000.005.213.893.30/$accept"
+      "file" : "Apotheke/bereitstellen_der_pkv_abrechnungsinformationen_durch_die_apotheke/011_Request_Basic.xml",
+      "operation" : "POST /Task/200.000.000.474.483.97/$accept"
     }, {
-      "file" : "Apotheke/bereitstellen_der_pkv_abrechnungsinformationen_durch_die_apotheke/010_Response_Bundle.xml",
-      "operation" : "Response 200: Bundle Bundle/2f078715-70bb-4dac-a072-9b205441dff3"
+      "file" : "Apotheke/bereitstellen_der_pkv_abrechnungsinformationen_durch_die_apotheke/012_Response_Bundle.xml",
+      "operation" : "Response 200: Bundle Bundle/7ade7afd-38b3-4b79-af46-e74ca0e50c34"
     } ],
     "name" : "Und die Apotheke Am Flughafen das letzte zugewiesene E-Rezept beim Fachdienst akzeptiert"
   }, {
     "dumps" : [ {
-      "file" : "Apotheke/bereitstellen_der_pkv_abrechnungsinformationen_durch_die_apotheke/011_Request_Parameters.xml",
-      "operation" : "POST /Task/200.000.005.213.893.30/$close?secret=33af6578b32da5d1a3af19652398b2f37b51c2d79e35e9420922ae86d3651fd3"
+      "file" : "Apotheke/bereitstellen_der_pkv_abrechnungsinformationen_durch_die_apotheke/013_Request_Parameters.xml",
+      "operation" : "POST /Task/200.000.000.474.483.97/$close?secret=0785bdca2e2580b4dbf0b917fbfcb06aab9737ceb2c3cdf54984fedf5e575a9b"
     }, {
-      "file" : "Apotheke/bereitstellen_der_pkv_abrechnungsinformationen_durch_die_apotheke/012_Response_Bundle.xml",
-      "operation" : "Response 200: Bundle Bundle/c8c58e4f-0000-0000-0003-000000000000"
+      "file" : "Apotheke/bereitstellen_der_pkv_abrechnungsinformationen_durch_die_apotheke/014_Response_Bundle.xml",
+      "operation" : "Response 200: Bundle Bundle/c8733d07-0000-0000-0003-000000000000"
     }, {
-      "file" : "Apotheke/bereitstellen_der_pkv_abrechnungsinformationen_durch_die_apotheke/013_Request_Basic.json",
-      "operation" : "GET /MedicationDispense?identifier=https%3A%2F%2Fgematik.de%2Ffhir%2Ferp%2FNamingSystem%2FGEM_ERP_NS_PrescriptionId%7C200.000.005.213.893.30"
+      "file" : "Apotheke/bereitstellen_der_pkv_abrechnungsinformationen_durch_die_apotheke/015_Request_Basic.json",
+      "operation" : "GET /MedicationDispense?identifier=https%3A%2F%2Fgematik.de%2Ffhir%2Ferp%2FNamingSystem%2FGEM_ERP_NS_PrescriptionId%7C200.000.000.474.483.97"
     }, {
-      "file" : "Apotheke/bereitstellen_der_pkv_abrechnungsinformationen_durch_die_apotheke/014_Response_Bundle.json",
-      "operation" : "Response 200: Bundle Bundle/c12153a8-a282-4a55-8351-22e366dc0825"
+      "file" : "Apotheke/bereitstellen_der_pkv_abrechnungsinformationen_durch_die_apotheke/016_Response_Bundle.json",
+      "operation" : "Response 200: Bundle Bundle/b45b4868-d97d-4373-878d-b2b34d74b61c"
     } ],
     "name" : "Und die Apotheke Am Flughafen das letzte akzeptierte E-Rezept korrekt an Günther Angermänn dispensiert"
   }, {
     "name" : "Wenn die Apotheke Am Flughafen für das letzte dispensierte E-Rezept die PKV-Abrechnungsinformationen bereitstellt"
   }, {
-    "dumps" : [ {
-      "file" : "Apotheke/bereitstellen_der_pkv_abrechnungsinformationen_durch_die_apotheke/015_document_to_sign.xml",
-      "operation" : "Document to sign with SMC-B 80276883110000163973 on Soft-Konnektor"
-    }, {
-      "file" : "Apotheke/bereitstellen_der_pkv_abrechnungsinformationen_durch_die_apotheke/016_signed_document.b64",
-      "operation" : "Signed Document with SMC-B 80276883110000163973 on Soft-Konnektor"
-    }, {
-      "file" : "Apotheke/bereitstellen_der_pkv_abrechnungsinformationen_durch_die_apotheke/017_Request_ChargeItem.xml",
-      "operation" : "POST /ChargeItem?task=200.000.005.213.893.30&secret=33af6578b32da5d1a3af19652398b2f37b51c2d79e35e9420922ae86d3651fd3"
-    }, {
-      "file" : "Apotheke/bereitstellen_der_pkv_abrechnungsinformationen_durch_die_apotheke/018_Response_ChargeItem.xml",
-      "operation" : "Response 201: ChargeItem ChargeItem/200.000.005.213.893.30"
-    } ],
     "name" : "Am flughafen check the return code"
   }, {
+    "dumps" : [ {
+      "file" : "Apotheke/bereitstellen_der_pkv_abrechnungsinformationen_durch_die_apotheke/017_document_to_sign.xml",
+      "operation" : "Document to sign with SMC-B 80276883110000163973 on Soft-Konnektor"
+    }, {
+      "file" : "Apotheke/bereitstellen_der_pkv_abrechnungsinformationen_durch_die_apotheke/018_signed_document.b64",
+      "operation" : "Signed Document with SMC-B 80276883110000163973 on Soft-Konnektor"
+    }, {
+      "file" : "Apotheke/bereitstellen_der_pkv_abrechnungsinformationen_durch_die_apotheke/019_Request_ChargeItem.xml",
+      "operation" : "POST /ChargeItem?task=200.000.000.474.483.97&secret=0785bdca2e2580b4dbf0b917fbfcb06aab9737ceb2c3cdf54984fedf5e575a9b"
+    }, {
+      "file" : "Apotheke/bereitstellen_der_pkv_abrechnungsinformationen_durch_die_apotheke/020_Response_ChargeItem.xml",
+      "operation" : "Response 201: ChargeItem ChargeItem/200.000.000.474.483.97"
+    } ],
     "name" : "Am flughafen performable predicate"
   }, {
     "name" : "Dann hat der Versicherte Günther Angermänn die PKV-Abrechnungsinformationen für das letzte dispensierte Medikament beim Fachdienst vorliegen"
   }, {
     "dumps" : [ {
-      "file" : "Apotheke/bereitstellen_der_pkv_abrechnungsinformationen_durch_die_apotheke/019_Request_Basic.json",
-      "operation" : "GET /ChargeItem/200.000.005.213.893.30"
+      "file" : "Apotheke/bereitstellen_der_pkv_abrechnungsinformationen_durch_die_apotheke/021_Request_Basic.json",
+      "operation" : "GET /ChargeItem/200.000.000.474.483.97"
     }, {
-      "file" : "Apotheke/bereitstellen_der_pkv_abrechnungsinformationen_durch_die_apotheke/020_Response_Bundle.json",
-      "operation" : "Response 200: Bundle Bundle/585ccc52-3e4b-4236-b72a-3b38571e96be"
+      "file" : "Apotheke/bereitstellen_der_pkv_abrechnungsinformationen_durch_die_apotheke/022_Response_Bundle.json",
+      "operation" : "Response 200: Bundle Bundle/729b54ca-7847-4230-a5a8-25b2f43f2925"
     } ],
     "name" : "Günther angermänn performable predicate"
   } ],

@@ -1,5 +1,5 @@
 {
-  "id" : "287d1105-b6d4-480a-8c99-dfda904cd934",
+  "id" : "dc89e382-358f-4436-b117-94aca7e23c77",
   "mainActor" : "Apotheke",
   "name" : "Keine PKV-Abrechnungsinformationen für GKV Workflows",
   "tags" : [ "@PRODUKT:eRp_FD", "@Funktionalität:Abrechnungsinformationen", "@Versicherung:GKV", "@TCID:ERP_EE_GKV_ABRECHNUNGSINFO_01", "@TESTFALL:negativ", "@AFO-ID:A_22731", "@Hauptdarsteller:Apotheke" ],
@@ -19,7 +19,7 @@
       "operation" : "POST /Task/$create"
     }, {
       "file" : "Apotheke/keine_pkv_abrechnungsinformationen_für_gkv_workflows/001_Response_Task.xml",
-      "operation" : "Response 201: Task Task/169.000.011.891.916.44"
+      "operation" : "Response 201: Task Task/169.000.000.638.051.13"
     }, {
       "file" : "Apotheke/keine_pkv_abrechnungsinformationen_für_gkv_workflows/002_document_to_sign.xml",
       "operation" : "Document to sign with HBA 80276883110000170943 on Soft-Konnektor"
@@ -28,13 +28,13 @@
       "operation" : "Signed Document with HBA 80276883110000170943 on Soft-Konnektor"
     }, {
       "file" : "Apotheke/keine_pkv_abrechnungsinformationen_für_gkv_workflows/004_Request_Parameters.xml",
-      "operation" : "POST /Task/169.000.011.891.916.44/$activate"
+      "operation" : "POST /Task/169.000.000.638.051.13/$activate"
     }, {
       "file" : "Apotheke/keine_pkv_abrechnungsinformationen_für_gkv_workflows/005_Response_Task.xml",
-      "operation" : "Response 200: Task Task/169.000.011.891.916.44"
+      "operation" : "Response 200: Task Task/169.000.000.638.051.13"
     }, {
-      "file" : "Apotheke/keine_pkv_abrechnungsinformationen_für_gkv_workflows/006_dmc_169.000.011.891.916.44.png",
-      "operation" : "DMC for 169.000.011.891.916.44 with AccessCode 9941648e1e4f3dff7aa0a98f6ea84b8222fbd393af64513c351a38b8e10a7ba7"
+      "file" : "Apotheke/keine_pkv_abrechnungsinformationen_für_gkv_workflows/006_dmc_169.000.000.638.051.13.png",
+      "operation" : "DMC for 169.000.000.638.051.13 with AccessCode 5dfffc8875d14eae4206673aa58dfda0f1f2961aadb42476b0cdb7a5db04e6fe"
     } ],
     "name" : "Wenn die Ärztin Dr. Schraßer der Versicherten Hanna Bäcker folgendes apothekenpflichtiges Medikament verschreibt:\n| Workflow |\n| 169 |"
   }, {
@@ -42,29 +42,31 @@
   }, {
     "dumps" : [ {
       "file" : "Apotheke/keine_pkv_abrechnungsinformationen_für_gkv_workflows/007_Request_Basic.xml",
-      "operation" : "POST /Task/169.000.011.891.916.44/$accept"
+      "operation" : "POST /Task/169.000.000.638.051.13/$accept"
     }, {
       "file" : "Apotheke/keine_pkv_abrechnungsinformationen_für_gkv_workflows/008_Response_Bundle.xml",
-      "operation" : "Response 200: Bundle Bundle/cd5ec6dd-e1f3-493c-9314-b224834a40af"
+      "operation" : "Response 200: Bundle Bundle/f4e9f253-61fa-4839-8e89-58a9e72e74aa"
     } ],
     "name" : "Und die Apotheke Am Flughafen das letzte zugewiesene E-Rezept beim Fachdienst akzeptiert"
   }, {
     "dumps" : [ {
       "file" : "Apotheke/keine_pkv_abrechnungsinformationen_für_gkv_workflows/009_Request_Parameters.xml",
-      "operation" : "POST /Task/169.000.011.891.916.44/$close?secret=395fa97b5dc54dd43419f6d3cd181fd3f6c3ed8ed9b6ffebf919883fa13de96b"
+      "operation" : "POST /Task/169.000.000.638.051.13/$close?secret=4982b3e98126221e37cfc9da13e8be6e39a32f506d32d78bec74b18cf479492e"
     }, {
       "file" : "Apotheke/keine_pkv_abrechnungsinformationen_für_gkv_workflows/010_Response_Bundle.xml",
-      "operation" : "Response 200: Bundle Bundle/a9cc74b5-0000-0000-0003-000000000000"
+      "operation" : "Response 200: Bundle Bundle/a963bc09-0000-0000-0003-000000000000"
     }, {
       "file" : "Apotheke/keine_pkv_abrechnungsinformationen_für_gkv_workflows/011_Request_Basic.json",
-      "operation" : "GET /MedicationDispense?identifier=https%3A%2F%2Fgematik.de%2Ffhir%2Ferp%2FNamingSystem%2FGEM_ERP_NS_PrescriptionId%7C169.000.011.891.916.44"
+      "operation" : "GET /MedicationDispense?identifier=https%3A%2F%2Fgematik.de%2Ffhir%2Ferp%2FNamingSystem%2FGEM_ERP_NS_PrescriptionId%7C169.000.000.638.051.13"
     }, {
       "file" : "Apotheke/keine_pkv_abrechnungsinformationen_für_gkv_workflows/012_Response_Bundle.json",
-      "operation" : "Response 200: Bundle Bundle/771e8234-56ba-4a4f-9de6-c35cb569ccff"
+      "operation" : "Response 200: Bundle Bundle/03a87cf8-3426-49c2-978f-1a6c41de00a3"
     } ],
     "name" : "Und die Apotheke Am Flughafen das letzte akzeptierte E-Rezept korrekt an Hanna Bäcker dispensiert"
   }, {
     "name" : "Dann kann die Apotheke Am Flughafen für das letzte dispensierte E-Rezept keine PKV-Abrechnungsinformationen bereitstellen, weil es kein PKV-Rezept ist"
+  }, {
+    "name" : "Am flughafen check the return code"
   }, {
     "dumps" : [ {
       "file" : "Apotheke/keine_pkv_abrechnungsinformationen_für_gkv_workflows/013_document_to_sign.xml",
@@ -74,13 +76,11 @@
       "operation" : "Signed Document with SMC-B 80276883110000163973 on Soft-Konnektor"
     }, {
       "file" : "Apotheke/keine_pkv_abrechnungsinformationen_für_gkv_workflows/015_Request_ChargeItem.xml",
-      "operation" : "POST /ChargeItem?task=169.000.011.891.916.44&secret=395fa97b5dc54dd43419f6d3cd181fd3f6c3ed8ed9b6ffebf919883fa13de96b"
+      "operation" : "POST /ChargeItem?task=169.000.000.638.051.13&secret=4982b3e98126221e37cfc9da13e8be6e39a32f506d32d78bec74b18cf479492e"
     }, {
       "file" : "Apotheke/keine_pkv_abrechnungsinformationen_für_gkv_workflows/016_Response_OperationOutcome.xml",
-      "operation" : "Response 400: OperationOutcome 20260807_095131"
+      "operation" : "Response 400: OperationOutcome 20261217_102230"
     } ],
-    "name" : "Am flughafen check the return code"
-  }, {
     "name" : "Am flughafen performable predicate"
   } ]
 }

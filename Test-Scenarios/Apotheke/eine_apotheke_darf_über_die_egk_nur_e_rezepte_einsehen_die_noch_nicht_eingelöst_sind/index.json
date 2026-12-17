@@ -1,0 +1,75 @@
+{
+  "id" : "810db674-88ee-490c-bd7c-88dcf8cf35ba",
+  "mainActor" : "Apotheke",
+  "name" : "Eine Apotheke darf über die eGK nur E-Rezepte einsehen die noch nicht eingelöst sind",
+  "tags" : [ "@PRODUKT:eRp_FD", "@Funktionalität:EGKinApotheke", "@Workflow:160", "@Versicherung:GKV", "@TCID:ERP_EE_WF160_EGK_APOTHEKE_02", "@TESTFALL:positiv", "@AFO-ID:A_23452", "@Hauptdarsteller:Apotheke" ],
+  "description" : "Bei diesem Szenario werden der GKV Versicherten Aenna Gondern zwei E-Rezepte verschrieben.\n  Das erste E-Rezepte wird über die Apotheke Am Flughafen mit der eGK eingelöst. Das zweite E-Rezept soll über die\n  Apotheke NordApotheke abgerufen werden. Aenna Gondern will, dass die Apotheke NordApotheke beim Einlösen\n  über die eGK nur Zugriff auf das noch nicht eingelöste E-Rezept bekommt.",
+  "feature" : "eGK in der Apotheke",
+  "featureFile" : "egk_apotheke/EGK_Apotheke",
+  "requirements" : [ "A_23452" ],
+  "steps" : [ {
+    "name" : "Angenommen die Ärztin Dr. Schraßer hat Zugriff auf ihren HBA und auf die SMC-B der Praxis"
+  }, {
+    "name" : "Und die GKV Versicherte Aenna Gondern hat eine eGK für die Abholung in der Apotheke"
+  }, {
+    "dumps" : [ {
+      "file" : "Apotheke/eine_apotheke_darf_über_die_egk_nur_e_rezepte_einsehen_die_noch_nicht_eingelöst_sind/000_Request_Parameters.xml",
+      "operation" : "POST /Task/$create"
+    }, {
+      "file" : "Apotheke/eine_apotheke_darf_über_die_egk_nur_e_rezepte_einsehen_die_noch_nicht_eingelöst_sind/001_Response_Task.xml",
+      "operation" : "Response 201: Task Task/160.000.007.610.504.17"
+    }, {
+      "file" : "Apotheke/eine_apotheke_darf_über_die_egk_nur_e_rezepte_einsehen_die_noch_nicht_eingelöst_sind/002_document_to_sign.xml",
+      "operation" : "Document to sign with HBA 80276883110000170943 on Soft-Konnektor"
+    }, {
+      "file" : "Apotheke/eine_apotheke_darf_über_die_egk_nur_e_rezepte_einsehen_die_noch_nicht_eingelöst_sind/003_signed_document.b64",
+      "operation" : "Signed Document with HBA 80276883110000170943 on Soft-Konnektor"
+    }, {
+      "file" : "Apotheke/eine_apotheke_darf_über_die_egk_nur_e_rezepte_einsehen_die_noch_nicht_eingelöst_sind/004_Request_Parameters.xml",
+      "operation" : "POST /Task/160.000.007.610.504.17/$activate"
+    }, {
+      "file" : "Apotheke/eine_apotheke_darf_über_die_egk_nur_e_rezepte_einsehen_die_noch_nicht_eingelöst_sind/005_Response_Task.xml",
+      "operation" : "Response 200: Task Task/160.000.007.610.504.17"
+    }, {
+      "file" : "Apotheke/eine_apotheke_darf_über_die_egk_nur_e_rezepte_einsehen_die_noch_nicht_eingelöst_sind/006_dmc_160.000.007.610.504.17.png",
+      "operation" : "DMC for 160.000.007.610.504.17 with AccessCode 91cfb577c295a7aee19b9c653b44c25ab81049ec3b373ae94e52da51adae9f72"
+    } ],
+    "name" : "Und die Ärztin Dr. Schraßer dem Versicherten Aenna Gondern folgendes apothekenpflichtiges Medikament verschreibt:\n| Name | PZN |\n| Schmerzmittel | 12345678 |"
+  }, {
+    "name" : "Angenommen die Apotheke Am Flughafen hat Zugriff auf ihre SMC-B"
+  }, {
+    "name" : "Und die Apotheke Stadtapotheke hat Zugriff auf ihre SMC-B"
+  }, {
+    "name" : "Wenn die Apotheke Am Flughafen die E-Rezepte mit der eGK von Aenna Gondern abruft"
+  }, {
+    "dumps" : [ {
+      "file" : "Apotheke/eine_apotheke_darf_über_die_egk_nur_e_rezepte_einsehen_die_noch_nicht_eingelöst_sind/007_Request_Basic.xml",
+      "operation" : "GET /Task?pnw=H4sIAAAAAAAA%2FyWMUU%2BDMBhF3%2FkVTV%2BNfG3NhjOli2iXER0slhn1xeCKs2EtmyDIv7fBl5ubc28OX%2F7aI%2Bqr79Y0LsY0JBhVbt9o4w4x3hWry2u8FAHfZsgfXRvjr6473QAMbXiobNmZOtQVfJbQt9rCyQ3QT5K7%2B837s3xSaZ5NWs9EgBDihRKMsDllNCILRmeEg0fTJAXjIP%2F79k2ML7t86G7zcXVOjxczOfTuqjQ2kmP9aqPEzlO1148P61r9JOcPykyzrhcsjUiiVSFlzMFLAp%2BZCP4AJkYB7%2BgAAAA%3D&kvnr=X110699891&hcv=bjYMViQ%3D"
+    }, {
+      "file" : "Apotheke/eine_apotheke_darf_über_die_egk_nur_e_rezepte_einsehen_die_noch_nicht_eingelöst_sind/008_Response_Bundle.xml",
+      "operation" : "Response 200: Bundle Bundle/07b93074-8018-4eb0-be82-7e5fb51e3619"
+    } ],
+    "name" : "Am flughafen performable predicate"
+  }, {
+    "name" : "Am flughafen performable expectation"
+  }, {
+    "name" : "Am flughafen performable predicate"
+  }, {
+    "name" : "Am flughafen performable predicate"
+  }, {
+    "name" : "Am flughafen performable predicate"
+  }, {
+    "dumps" : [ {
+      "file" : "Apotheke/eine_apotheke_darf_über_die_egk_nur_e_rezepte_einsehen_die_noch_nicht_eingelöst_sind/009_Request_Basic.xml",
+      "operation" : "POST /Task/160.000.007.610.504.17/$accept"
+    }, {
+      "file" : "Apotheke/eine_apotheke_darf_über_die_egk_nur_e_rezepte_einsehen_die_noch_nicht_eingelöst_sind/010_Response_Bundle.xml",
+      "operation" : "Response 200: Bundle Bundle/9cc9ced4-5a86-4775-b606-2bd7d39afb0a"
+    } ],
+    "name" : "Und die Apotheke Am Flughafen das letzte abgerufene E-Rezept beim Fachdienst akzeptiert"
+  }, {
+    "name" : "Dann kann die Apotheke Stadtapotheke das letzte E-Rezept nicht abrufen, weil die Apotheke Am Flughafen dieses bereits akzeptiert hat"
+  }, {
+    "name" : "Stadtapotheke performable predicate"
+  } ]
+}

@@ -1,0 +1,55 @@
+{
+  "id" : "2c4815a6-3629-49d5-9074-abe82a97495d",
+  "mainActor" : "Apotheke",
+  "name" : "Das Abrufen von E-Rezepten ohne das zuvor ein aktueller Prüfungsnachweis abgerufen wurde, muss vom E-Rezept Fachdienst untersagt werden.",
+  "tags" : [ "@PRODUKT:eRp_FD", "@Funktionalität:EGKinApotheke", "@Workflow:160", "@Versicherung:GKV", "@TCID:ERP_EE_WF160_EGK_APOTHEKE_04", "@TESTFALL:negativ", "@AFO-ID:A_23450", "@Hauptdarsteller:Apotheke" ],
+  "feature" : "eGK in der Apotheke",
+  "featureFile" : "egk_apotheke/EGK_Apotheke",
+  "requirements" : [ "A_23450" ],
+  "steps" : [ {
+    "name" : "Angenommen die Ärztin Dr. Schraßer hat Zugriff auf ihren HBA und auf die SMC-B der Praxis"
+  }, {
+    "name" : "Und die GKV Versicherte Aenna Gondern hat eine eGK für die Abholung in der Apotheke"
+  }, {
+    "dumps" : [ {
+      "file" : "Apotheke/das_abrufen_von_e_rezepten_ohne_das_zuvor_ein_aktueller_prüfungsnachweis_abgerufen_wurde__muss_vom_e_rezept_fachdienst_untersagt_werden_/000_Request_Parameters.xml",
+      "operation" : "POST /Task/$create"
+    }, {
+      "file" : "Apotheke/das_abrufen_von_e_rezepten_ohne_das_zuvor_ein_aktueller_prüfungsnachweis_abgerufen_wurde__muss_vom_e_rezept_fachdienst_untersagt_werden_/001_Response_Task.xml",
+      "operation" : "Response 201: Task Task/160.000.007.610.506.11"
+    }, {
+      "file" : "Apotheke/das_abrufen_von_e_rezepten_ohne_das_zuvor_ein_aktueller_prüfungsnachweis_abgerufen_wurde__muss_vom_e_rezept_fachdienst_untersagt_werden_/002_document_to_sign.xml",
+      "operation" : "Document to sign with HBA 80276883110000170943 on Soft-Konnektor"
+    }, {
+      "file" : "Apotheke/das_abrufen_von_e_rezepten_ohne_das_zuvor_ein_aktueller_prüfungsnachweis_abgerufen_wurde__muss_vom_e_rezept_fachdienst_untersagt_werden_/003_signed_document.b64",
+      "operation" : "Signed Document with HBA 80276883110000170943 on Soft-Konnektor"
+    }, {
+      "file" : "Apotheke/das_abrufen_von_e_rezepten_ohne_das_zuvor_ein_aktueller_prüfungsnachweis_abgerufen_wurde__muss_vom_e_rezept_fachdienst_untersagt_werden_/004_Request_Parameters.xml",
+      "operation" : "POST /Task/160.000.007.610.506.11/$activate"
+    }, {
+      "file" : "Apotheke/das_abrufen_von_e_rezepten_ohne_das_zuvor_ein_aktueller_prüfungsnachweis_abgerufen_wurde__muss_vom_e_rezept_fachdienst_untersagt_werden_/005_Response_Task.xml",
+      "operation" : "Response 200: Task Task/160.000.007.610.506.11"
+    }, {
+      "file" : "Apotheke/das_abrufen_von_e_rezepten_ohne_das_zuvor_ein_aktueller_prüfungsnachweis_abgerufen_wurde__muss_vom_e_rezept_fachdienst_untersagt_werden_/006_dmc_160.000.007.610.506.11.png",
+      "operation" : "DMC for 160.000.007.610.506.11 with AccessCode 37d39be56ce0837dafce2921f1d79600b783f8e615811e1efe480a8ce79da874"
+    } ],
+    "name" : "Und die Ärztin Dr. Schraßer dem Versicherten Aenna Gondern folgendes apothekenpflichtiges Medikament verschreibt:\n| Name | PZN |\n| Schmerzmittel | 12345678 |"
+  }, {
+    "name" : "Angenommen die Apotheke Am Flughafen hat Zugriff auf ihre SMC-B"
+  }, {
+    "name" : "Wenn die Apotheke Am Flughafen für die eGK von Aenna Gondern keinen Prüfungsnachweis abruft"
+  }, {
+    "name" : "Dann kann die Apotheke Am Flughafen die E-Rezepte von Aenna Gondern nicht abrufen, weil der Prüfungsnachweis nicht abgerufen wurde"
+  }, {
+    "dumps" : [ {
+      "file" : "Apotheke/das_abrufen_von_e_rezepten_ohne_das_zuvor_ein_aktueller_prüfungsnachweis_abgerufen_wurde__muss_vom_e_rezept_fachdienst_untersagt_werden_/007_Request_Basic.xml",
+      "operation" : "GET /Task"
+    }, {
+      "file" : "Apotheke/das_abrufen_von_e_rezepten_ohne_das_zuvor_ein_aktueller_prüfungsnachweis_abgerufen_wurde__muss_vom_e_rezept_fachdienst_untersagt_werden_/008_Response_OperationOutcome.xml",
+      "operation" : "Response 455: OperationOutcome 20261217_102154"
+    } ],
+    "name" : "Am flughafen performable predicate"
+  }, {
+    "name" : "Am flughafen performable expectation"
+  } ]
+}

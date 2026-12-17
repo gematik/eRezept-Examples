@@ -1,0 +1,105 @@
+{
+  "id" : "60bb9932-5edb-429f-a98b-cc88a28eeb67",
+  "mainActor" : "Fachdienst",
+  "name" : "Fachdienst löscht keine Nachrichten zu einem E-Rezept nach dem Einlösen",
+  "tags" : [ "@PRODUKT:eRp_FD", "@Funktionalität:Nachrichten", "@Versicherung:GKV", "@AFO-ID:A_18508", "@AFO-ID:A_18617", "@AFO-ID:A_18618", "@AFO-ID:A_19013", "@TCID:ERP_EE_NACHRICHTEN_06", "@TESTFALL:positiv", "@Hauptdarsteller:Fachdienst" ],
+  "description" : "Der Testfall überprüft, ob alle Nachrichten, die sich auf ein E-Rezept beziehen, nach dem erfolgreichem Einlösen vom Fachdienst noch vorhanden sind.",
+  "feature" : "Nachrichten zwischen Versicherten und Apotheke austauschen",
+  "featureFile" : "GKV_WF_160/Communication",
+  "requirements" : [ "A_18508", "A_18617", "A_18618", "A_19013" ],
+  "steps" : [ {
+    "name" : "Angenommen die Ärztin Dr. Schraßer hat Zugriff auf ihren HBA und auf die SMC-B der Praxis"
+  }, {
+    "name" : "Und die GKV Versicherte Sina Hüllmann hat Zugriff auf ihre eGK"
+  }, {
+    "name" : "Und der GKV Versicherte Günther Angermänn hat Zugriff auf seine eGK"
+  }, {
+    "name" : "Und die Apotheke Am Flughafen hat Zugriff auf ihre SMC-B"
+  }, {
+    "dumps" : [ {
+      "file" : "Fachdienst/fachdienst_löscht_keine_nachrichten_zu_einem_e_rezept_nach_dem_einlösen/000_Request_Parameters.xml",
+      "operation" : "POST /Task/$create"
+    }, {
+      "file" : "Fachdienst/fachdienst_löscht_keine_nachrichten_zu_einem_e_rezept_nach_dem_einlösen/001_Response_Task.xml",
+      "operation" : "Response 201: Task Task/160.000.007.610.428.51"
+    }, {
+      "file" : "Fachdienst/fachdienst_löscht_keine_nachrichten_zu_einem_e_rezept_nach_dem_einlösen/002_document_to_sign.xml",
+      "operation" : "Document to sign with HBA 80276883110000170943 on Soft-Konnektor"
+    }, {
+      "file" : "Fachdienst/fachdienst_löscht_keine_nachrichten_zu_einem_e_rezept_nach_dem_einlösen/003_signed_document.b64",
+      "operation" : "Signed Document with HBA 80276883110000170943 on Soft-Konnektor"
+    }, {
+      "file" : "Fachdienst/fachdienst_löscht_keine_nachrichten_zu_einem_e_rezept_nach_dem_einlösen/004_Request_Parameters.xml",
+      "operation" : "POST /Task/160.000.007.610.428.51/$activate"
+    }, {
+      "file" : "Fachdienst/fachdienst_löscht_keine_nachrichten_zu_einem_e_rezept_nach_dem_einlösen/005_Response_Task.xml",
+      "operation" : "Response 200: Task Task/160.000.007.610.428.51"
+    }, {
+      "file" : "Fachdienst/fachdienst_löscht_keine_nachrichten_zu_einem_e_rezept_nach_dem_einlösen/006_dmc_160.000.007.610.428.51.png",
+      "operation" : "DMC for 160.000.007.610.428.51 with AccessCode 8ad948f6ab6caf3598010060e557cf940ff5c99146f6fd1755ef05053a56983c"
+    } ],
+    "name" : "Und die Ärztin Dr. Schraßer der Versicherten Sina Hüllmann folgendes apothekenpflichtiges Medikament verschreibt:\n| Name | PZN |\n| Schmerzmittel | 12345678 |"
+  }, {
+    "dumps" : [ {
+      "file" : "Fachdienst/fachdienst_löscht_keine_nachrichten_zu_einem_e_rezept_nach_dem_einlösen/007_Request_Basic.json",
+      "operation" : "GET /Task/160.000.007.610.428.51"
+    }, {
+      "file" : "Fachdienst/fachdienst_löscht_keine_nachrichten_zu_einem_e_rezept_nach_dem_einlösen/008_Response_Bundle.json",
+      "operation" : "Response 200: Bundle Bundle/8a27ba7d-baa7-4197-a74e-1459dd1db0c0"
+    }, {
+      "file" : "Fachdienst/fachdienst_löscht_keine_nachrichten_zu_einem_e_rezept_nach_dem_einlösen/009_Request_Communication.json",
+      "operation" : "POST /Communication"
+    }, {
+      "file" : "Fachdienst/fachdienst_löscht_keine_nachrichten_zu_einem_e_rezept_nach_dem_einlösen/010_Response_Communication.json",
+      "operation" : "Response 201: Communication Communication/01ec0cae-a880-d8f0-b6f2-78338307f3b5"
+    } ],
+    "name" : "Wenn die Versicherte Sina Hüllmann ihr letztes E-Rezept der Apotheke Am Flughafen per Nachricht zuweist"
+  }, {
+    "dumps" : [ {
+      "file" : "Fachdienst/fachdienst_löscht_keine_nachrichten_zu_einem_e_rezept_nach_dem_einlösen/011_Request_Basic.xml",
+      "operation" : "GET /Communication?received=NULL&_sort=-sent"
+    }, {
+      "file" : "Fachdienst/fachdienst_löscht_keine_nachrichten_zu_einem_e_rezept_nach_dem_einlösen/012_Response_Bundle.xml",
+      "operation" : "Response 200: Bundle Bundle/ba52e408-ad32-4ec0-a192-74bdfa5449ac"
+    }, {
+      "file" : "Fachdienst/fachdienst_löscht_keine_nachrichten_zu_einem_e_rezept_nach_dem_einlösen/013_Request_Basic.xml",
+      "operation" : "POST /Task/160.000.007.610.428.51/$accept"
+    }, {
+      "file" : "Fachdienst/fachdienst_löscht_keine_nachrichten_zu_einem_e_rezept_nach_dem_einlösen/014_Response_Bundle.xml",
+      "operation" : "Response 200: Bundle Bundle/a98a1148-8f98-47f2-ac16-a24498b3aa44"
+    }, {
+      "file" : "Fachdienst/fachdienst_löscht_keine_nachrichten_zu_einem_e_rezept_nach_dem_einlösen/015_Request_Communication.xml",
+      "operation" : "POST /Communication"
+    }, {
+      "file" : "Fachdienst/fachdienst_löscht_keine_nachrichten_zu_einem_e_rezept_nach_dem_einlösen/016_Response_Communication.xml",
+      "operation" : "Response 201: Communication Communication/01ec0cae-a8db-ca30-8146-9f619811feb4"
+    } ],
+    "name" : "Und die Apotheke Am Flughafen die letzte Zuweisung per Nachricht von Sina Hüllmann akzeptiert"
+  }, {
+    "dumps" : [ {
+      "file" : "Fachdienst/fachdienst_löscht_keine_nachrichten_zu_einem_e_rezept_nach_dem_einlösen/017_Request_Parameters.xml",
+      "operation" : "POST /Task/160.000.007.610.428.51/$close?secret=300d3998d4288a15917a4360e5827e56c10779d901762c1bbd399d6b3c7ed2f5"
+    }, {
+      "file" : "Fachdienst/fachdienst_löscht_keine_nachrichten_zu_einem_e_rezept_nach_dem_einlösen/018_Response_Bundle.xml",
+      "operation" : "Response 200: Bundle Bundle/a03c2074-0000-0000-0003-000000000000"
+    }, {
+      "file" : "Fachdienst/fachdienst_löscht_keine_nachrichten_zu_einem_e_rezept_nach_dem_einlösen/019_Request_Basic.json",
+      "operation" : "GET /MedicationDispense?identifier=https%3A%2F%2Fgematik.de%2Ffhir%2Ferp%2FNamingSystem%2FGEM_ERP_NS_PrescriptionId%7C160.000.007.610.428.51"
+    }, {
+      "file" : "Fachdienst/fachdienst_löscht_keine_nachrichten_zu_einem_e_rezept_nach_dem_einlösen/020_Response_Bundle.json",
+      "operation" : "Response 200: Bundle Bundle/0417de73-fc29-45c5-9c5a-82c67e534e8c"
+    } ],
+    "name" : "Und die Apotheke Am Flughafen das letzte akzeptierte E-Rezept korrekt an Sina Hüllmann dispensiert"
+  }, {
+    "name" : "Dann kann die Versicherte Sina Hüllmann weiterhin die Nachrichten zu ihrem letzten E-Rezept abrufen"
+  }, {
+    "dumps" : [ {
+      "file" : "Fachdienst/fachdienst_löscht_keine_nachrichten_zu_einem_e_rezept_nach_dem_einlösen/021_Request_Basic.json",
+      "operation" : "GET /Communication?_sort=-sent"
+    }, {
+      "file" : "Fachdienst/fachdienst_löscht_keine_nachrichten_zu_einem_e_rezept_nach_dem_einlösen/022_Response_Bundle.json",
+      "operation" : "Response 200: Bundle Bundle/c7a765a1-0ee9-464f-95a7-8d8484f7f9df"
+    } ],
+    "name" : "Sina hüllmann performable predicate"
+  } ]
+}
