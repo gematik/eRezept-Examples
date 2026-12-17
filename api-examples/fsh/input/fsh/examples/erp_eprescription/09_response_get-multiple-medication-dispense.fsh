@@ -45,7 +45,7 @@ Usage: #inline
 * identifier[prescriptionID].value = "160.000.000.000.000.01"
 * insert GKV_Identifier(subject.identifier)
 * insert ApoTelematikID(performer.actor.identifier)
-* dosageInstruction.text = "1-0-1-0"
+* insert StructuredDosage-1-0-1-0
 * insert Date(whenHandedOver)
 * quantity = 1 '{Package}'
 * medicationReference = Reference(e25e68d2-8aa4-4fb4-8498-68d9856f8ec3)

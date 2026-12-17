@@ -93,7 +93,7 @@ Usage: #inline
 * insert StructuredDosage("1-0-1-0")
 * medicationReference = Reference(Medication-1-2)
 * contained = Medication-1-2
-* dosageInstruction.text = "1-0-1-0"
+* insert StructuredDosage-1-0-1-0
 * insert GKV_Identifier(subject.identifier)
 * status = #completed
 * meta.profile = "https://gematik.de/fhir/erp/StructureDefinition/GEM_ERP_PR_MedicationDispense|1.2"
@@ -133,7 +133,7 @@ Usage: #inline
 * insert StructuredDosage("1-0-1-0")
 * medicationReference = Reference(Medication-1-3)
 * contained = Medication-1-3
-* dosageInstruction.text = "1-0-1-0"
+* insert StructuredDosage-1-0-1-0
 * insert GKV_Identifier(subject.identifier)
 * status = #completed
 * meta.profile = "https://gematik.de/fhir/erp/StructureDefinition/GEM_ERP_PR_MedicationDispense|1.3"

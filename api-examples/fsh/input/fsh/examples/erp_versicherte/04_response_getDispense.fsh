@@ -22,7 +22,7 @@ Usage: #inline
 * insert StructuredDosage("1-0-1-0")
 * insert GKV_Identifier(subject.identifier)
 * insert ApoTelematikID(performer.actor.identifier)
-* dosageInstruction.text = "1-0-1-0"
+* insert StructuredDosage-1-0-1-0
 * insert Date(whenHandedOver)
 * quantity = 1 '{Package}'
 * medicationReference = Reference(d51b39ab-dad0-4a14-8072-ed87534af585)

@@ -18,7 +18,7 @@ Usage: #inline
 * insert ApoTelematikID(performer.actor.identifier)
 * quantity = 1 '{Package}'
 * insert Date(whenHandedOver)
-* dosageInstruction.text = "1-0-1-0"
+* insert StructuredDosage-1-0-1-0
 
 Instance: rezeptur-medication
 InstanceOf: GEM_ERP_PR_Medication
