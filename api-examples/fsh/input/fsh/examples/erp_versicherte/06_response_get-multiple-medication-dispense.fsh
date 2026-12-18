@@ -25,7 +25,7 @@ Usage: #inline
 * status = #completed
 * id = "200.000.000.000.000.01-1"
 * identifier[prescriptionID].value = "200.000.000.000.000.01"
-* insert StructuredDosage("1-0-1-0")
+* insert StructuredDosage("1-0-1-0 Stück")
 * insert GKV_Identifier(subject.identifier)
 * insert ApoTelematikID(performer.actor.identifier)
 * insert StructuredDosage-1-0-1-0
@@ -44,7 +44,7 @@ Usage: #inline
 * status = #completed
 * id = "200.000.000.000.000.02"
 * identifier[prescriptionID].value = "200.000.000.000.000.02"
-* insert StructuredDosage("1-0-1-0")
+* insert StructuredDosage("1-0-1-0 Stück")
 * insert GKV_Identifier(subject.identifier)
 * insert ApoTelematikID(performer.actor.identifier)
 * insert StructuredDosage-1-0-1-0

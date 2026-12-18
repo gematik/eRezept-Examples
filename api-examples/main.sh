@@ -40,6 +40,15 @@ sushi "$SCRIPT_DIR/fsh"
 echo "Generating examples and folder structure"
 "$SCRIPT_DIR/scripts/generate_examples.sh" $INPUT_DIR $OUTPUT_DIR $TEMPLATE_DIR
 
+echo "Validating rendered dosage instructions"
+if python "$SCRIPT_DIR/scripts/validate_rendered_dosage.py" "$INPUT_DIR" "$SCRIPT_DIR/scripts/medication-dosage-to-text-1.0.1.py"; then
+  :
+else
+  echo "Removing output folder"
+  rm -rf "$OUTPUT_DIR"
+  exit 1
+fi
+
 # Copy to API-Examples
 echo "Copying to API-Examples"
 echo "API_DATE: $API_DATE"
